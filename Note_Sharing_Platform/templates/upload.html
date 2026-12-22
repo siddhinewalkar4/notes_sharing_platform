@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Notes - NoteShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">NoteShare</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('browse') }}">Browse Notes</a>
+            <a href="{{ url_for('my_uploads') }}">My Uploads</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+</header>
+
+<main class="form-page">
+
+    <div class="form-card">
+        <h1>Upload Study Notes</h1>
+        <p class="form-subtitle">
+            Share your knowledge with other students!
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="flash-message">
+                    {% for message in messages %}
+                        <p>{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('upload') }}"
+              enctype="multipart/form-data">
+
+            <label for="title">Notes Title</label>
+            <input
+                type="text"
+                id="title"
+                name="title"
+                placeholder="Example: Introduction to Python"
+                required
+            >
+
+            <label for="subject">Subject Name</label>
+            <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Example: Computer Science"
+                required
+            >
+
+            <label for="semester">Semester</label>
+            <select id="semester" name="semester" required>
+                <option value="">Select Semester</option>
+                <option value="Semester 1">Semester 1</option>
+                <option value="Semester 2">Semester 2</option>
+                <option value="Semester 3">Semester 3</option>
+                <option value="Semester 4">Semester 4</option>
+                <option value="Semester 5">Semester 5</option>
+                <option value="Semester 6">Semester 6</option>
+                <option value="Semester 7">Semester 7</option>
+                <option value="Semester 8">Semester 8</option>
+            </select>
+
+            <label for="file">Select PDF Notes</label>
+            <input
+                type="file"
+                id="file"
+                name="file"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <p class="small-text">
+                Only PDF files are allowed. Maximum size: 10 MB.
+            </p>
+
+            <button type="submit" class="btn form-btn">
+                Upload Notes
+            </button>
+
+        </form>
+
+        <p class="form-footer">
+            <a href="{{ url_for('browse') }}">Browse available notes</a>
+        </p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2026 NoteShare | Notes Sharing Platform</p>
+</footer>
+
+</body>
+</html>

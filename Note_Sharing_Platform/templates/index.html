@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes Sharing Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">NoteShare</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('browse') }}">Browse Notes</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('upload') }}">Upload Notes</a>
+                <a href="{{ url_for('my_uploads') }}">My Uploads</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}" class="nav-btn">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-message">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Share Knowledge,<br>Learn Together!</h1>
+
+            <p>
+                Your one-stop platform to upload, explore and
+                download study materials shared by students.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('browse') }}" class="btn">Explore Notes</a>
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('upload') }}" class="btn secondary-btn">
+                        Upload Notes
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('register') }}" class="btn secondary-btn">
+                        Get Started
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Why Choose NoteShare?</h2>
+
+        <div class="feature-container">
+            <div class="feature-card">
+                <h3>📚 Study Materials</h3>
+                <p>Access notes and study materials shared by students.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📤 Easy Upload</h3>
+                <p>Upload your PDF notes and help other students learn.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔍 Quick Search</h3>
+                <p>Find notes easily using titles and subject names.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="recent-notes">
+        <h2>Recently Uploaded Notes</h2>
+
+        <div class="notes-container">
+            {% if notes %}
+                {% for note in notes %}
+                    <div class="note-card">
+                        <h3>{{ note['title'] }}</h3>
+                        <p><strong>Subject:</strong> {{ note['subject'] }}</p>
+                        <p><strong>Semester:</strong> {{ note['semester'] }}</p>
+                        <p><strong>Uploaded by:</strong> {{ note['name'] }}</p>
+
+                        <a href="{{ url_for('download', note_id=note['id']) }}"
+                           class="btn">
+                            Download PDF
+                        </a>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-message">
+                    No notes uploaded yet. Be the first to share!
+                </p>
+            {% endif %}
+        </div>
+
+        <a href="{{ url_for('browse') }}" class="view-all">
+            View All Notes →
+        </a>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 NoteShare | Notes Sharing Platform</p>
+    <p>Learn Together, Grow Together!</p>
+</footer>
+
+</body>
+</html>

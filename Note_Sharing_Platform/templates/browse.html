@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Notes - NoteShare</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <h2 class="logo">NoteShare</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('browse') }}">Browse Notes</a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('upload') }}">Upload Notes</a>
+                <a href="{{ url_for('my_uploads') }}">My Uploads</a>
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <section class="page-heading">
+        <h1>Explore Study Notes</h1>
+        <p>Find and download study materials shared by students.</p>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-message">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="GET" action="{{ url_for('browse') }}" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by title, subject or semester..."
+            value="{{ search }}"
+        >
+        <button type="submit" class="btn">Search</button>
+    </form>
+
+    <section class="notes-container">
+
+        {% if notes %}
+            {% for note in notes %}
+
+                <div class="note-card">
+                    <div class="note-icon">📄</div>
+
+                    <h3>{{ note['title'] }}</h3>
+
+                    <p>
+                        <strong>Subject:</strong>
+                        {{ note['subject'] }}
+                    </p>
+
+                    <p>
+                        <strong>Semester:</strong>
+                        {{ note['semester'] }}
+                    </p>
+
+                    <p>
+                        <strong>Uploaded by:</strong>
+                        {{ note['name'] }}
+                    </p>
+
+                    <p class="small-text">
+                        {{ note['upload_date'] }}
+                    </p>
+
+                    <a href="{{ url_for('download', note_id=note['id']) }}"
+                       class="btn download-btn">
+                        Download PDF
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-message">
+                <h3>No Notes Found!</h3>
+                <p>Try another search or upload new study materials.</p>
+
+                {% if session.get('user_id') %}
+                    <a href="{{ url_for('upload') }}" class="btn">
+                        Upload Notes
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('register') }}" class="btn">
+                        Join NoteShare
+                    </a>
+                {% endif %}
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 NoteShare | Notes Sharing Platform</p>
+    <p>Learn Together, Grow Together!</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+
+**/venv/
+**/.venv/
+**/__pycache__/
+*.pyc
+.env
+Note_Sharing_Platform/notes.db
+Note_Sharing_Platform/uploads/*
+!Note_Sharing_Platform/uploads/.gitkeep
